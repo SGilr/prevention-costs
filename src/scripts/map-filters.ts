@@ -82,4 +82,8 @@ window.addEventListener('popstate', () => { readUrl(); render(); });
 readUrl();
 render();
 
+// Decision points: one panel open at a time. The panels work without this (native disclosure).
+const points = [...document.querySelectorAll<HTMLDetailsElement>('details.dp')];
+for (const d of points) d.addEventListener('toggle', () => { if (d.open) for (const o of points) if (o !== d) o.open = false; });
+
 export {};

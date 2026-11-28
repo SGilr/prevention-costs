@@ -3,11 +3,16 @@ import Base from '../../layouts/Base.astro';
 import Legend from '../../components/Legend.astro';
 import { ROWS, STAGES, WINDOWS, RES, RESORDER, RESGROUP, entryHref } from '../../lib/ledger';
 import { GRADES } from '../../lib/schema';
-import { agenciesFor, AGENCIES_DRAFT } from '../../lib/system';
+import { agenciesFor, AGENCIES_DRAFT, DECISION_POINTS, DECISION_POINTS_DRAFT, pointSpan } from '../../lib/system';
 
-const cellRow = WINDOWS.length + 3;
+// Grid rows: 1 stage heads, 2 windows title, 3.. window bands, then decision points (title and
+// markers), the cells, and the agency layer (title and row).
+const dpTitleRow = WINDOWS.length + 3;
+const dpRow = dpTitleRow + 1;
+const cellRow = dpRow + 1;
 const agencyTitleRow = cellRow + 1;
 const agencyRow = cellRow + 2;
+const byId = (id: string) => ROWS.find((r) => r.id === id)!;
 const cells = STAGES.map((s) => ({
   stage: s,
   ints: ROWS.filter((r) => r.kind === 'Intervention' && r.stage === s[0]).sort(
@@ -67,6 +72,35 @@ const itemCount = ROWS.filter((r) => r.kind === 'Intervention' || r.kind === 'Ha
             <div class="win">{label}{sub && <i> · {sub}</i>}</div>
           </div>
         ))}
+        <div class={`dptitle row-${dpTitleRow}`} id="h-decisions">
+          <span class="dpmark" aria-hidden="true"></span>Decision points{DECISION_POINTS_DRAFT && ' (draft)'}: where a practitioner's reading of the person sets the route. Select a marker to see which interventions act there.
+        </div>
+        <div class={`dprow row-${dpRow}`}>
+          {DECISION_POINTS.map((p) => {
+            const { from, to } = pointSpan(p);
+            return (
+              <details class={`dp cs-${from} ce-${to}${to >= 4 ? ' right' : ''}`} id={p.id}>
+                <summary><span class="dpmark" aria-hidden="true"></span>{p.name}{p.status !== 'verified' && <span class="visually-hidden">, draft</span>}</summary>
+                <div class="dpbody">
+                  <p class="dpagency"><b>{p.agency}</b> · {p.stage.map((s) => STAGES.find((x) => x[0] === s)![1]).join(' to ')}</p>
+                  <p>{p.description}</p>
+                  {p.linked_interventions.length > 0 ? (
+                    <>
+                      <p class="dplabel">Interventions in the ledger that act here</p>
+                      <ul class="dplinks">
+                        {p.linked_interventions.map((id) => { const r = byId(id); return <li><a href={entryHref(id)}>{id} {r.short || r.item}</a><small>{r.result}</small></li>; })}
+                      </ul>
+                    </>
+                  ) : (
+                    <p class="muted">No intervention in the ledger plainly acts at this point. Recorded in the gaps file.</p>
+                  )}
+                  {p.link_notes?.map((n) => <p class="muted">{n}</p>)}
+                  {p.status !== 'verified' && <span class="draft">Draft, to verify</span>}
+                </div>
+              </details>
+            );
+          })}
+        </div>
         {cells.map(({ stage, ints, harms }, si) => (
           <div class={`cell row-${cellRow} col-${si + 1}${stage[0] === 'life' ? ' lifecol' : ''}`} aria-label={stage[1]} role="group" data-stage={stage[0]}>
             {ints.length > 0 && <span class="celllabel">What works, and what did not</span>}
@@ -101,6 +135,7 @@ const itemCount = ROWS.filter((r) => r.kind === 'Intervention' || r.kind === 'Ha
       </div>
     </div>
     <p class="mapnote">Filters narrow the chips and harm costs shown; the stages and windows stay in place. Evidence category is the result group in the key above. A payer or result filter shows interventions only, because harm costs record neither. The address bar holds the filtered view, so it can be shared.</p>
+    <p class="mapnote">Decision points are drawn as markers within or between stages. A decision point is where a practitioner's reading of the person sets the route: a trigger for support and adjustment, not a diagnosis or a prediction. The markers are a draft layer; their links go only to ledger entries that plainly act at that decision.</p>
     <p class="mapnote">The agencies row lists the services that typically meet the person at each stage. It is a draft organising layer for verification, not a finding, and no agency is tied to any figure. See the method page.</p>
     <p class="mapnote">Windows are organising labels drawn from developmental science, not claims about causation. Acquired brain injury can occur at any age; the band starts at early years because that is where the earliest costed evidence here begins.</p>
   </section>

@@ -132,6 +132,23 @@ a.link{color:var(--navy);font-size:inherit}
 .aglist{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:.8rem;line-height:1.3}
 .aglist li{padding-left:10px;position:relative}
 .aglist li::before{content:"";position:absolute;left:0;top:.5em;width:5px;height:5px;border:1px solid var(--muted);border-radius:1px}
+/* decision points (L2): markers between stage columns, each a native disclosure with a panel */
+.dptitle{grid-column:1 / -1;padding:12px 10px 4px;font-size:.78rem;color:var(--muted);border-top:2px dashed var(--rule);margin-top:4px;background:var(--paper);display:flex;gap:8px;align-items:center}
+.dprow{grid-column:1 / -1;display:grid;grid-template-columns:repeat(7,minmax(142px,1fr));gap:6px 0;padding:4px 0 10px;background:var(--paper);border-bottom:1px solid var(--rule)}
+.dpmark{display:inline-block;width:12px;height:12px;background:var(--ochre);transform:rotate(45deg);border:1.5px solid var(--ochre-ink);flex:none}
+.dp{position:relative;justify-self:center;max-width:100%}
+.dp summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--ochre);border-radius:999px;padding:4px 11px 4px 8px;white-space:nowrap}
+.dp summary::-webkit-details-marker{display:none}
+.dp summary:hover{background:var(--ochre-bg)}
+.dp[open] summary{background:var(--ochre-bg)}
+.dpbody{position:absolute;top:calc(100% + 6px);left:0;z-index:5;width:min(340px,80vw);background:var(--surface);border:1px solid var(--ochre);border-radius:8px;padding:12px 14px;display:grid;gap:8px;font-size:.85rem;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.dp.right .dpbody{left:auto;right:0}
+.dpagency{font-size:.8rem;color:var(--muted)}
+.dpagency b{color:var(--ink)}
+.dplabel{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dplinks{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.dplinks small{display:block;color:var(--muted)}
+.dpext{margin:0;padding:0;list-style:none;display:grid;gap:4px}
 .draft{display:inline-block;font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;font-weight:600;color:var(--ochre-ink);background:var(--ochre-bg);border-radius:3px;padding:1px 6px;justify-self:start}
 /* grid placement classes (no inline styles, so the CSP needs no unsafe-inline) */
 .col-1{grid-column:1}.col-2{grid-column:2}.col-3{grid-column:3}.col-4{grid-column:4}.col-5{grid-column:5}.col-6{grid-column:6}.col-7{grid-column:7}
@@ -239,6 +256,8 @@ footer.site-foot .wrap{padding-block:18px 28px;font-size:.85rem;color:var(--mute
 footer.site-foot a{color:var(--muted)}
 
 @media (max-width:760px){
+  .dpbody{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto;max-height:60vh;overflow:auto}
+  .dp.right .dpbody{left:16px;right:16px}
   details.row summary{grid-template-columns:44px minmax(0,1fr) 34px;gap:8px}
   details.row summary .rval{grid-column:2 / 4}
   details.row summary .rres{grid-column:2 / 4}

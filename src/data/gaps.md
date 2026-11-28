@@ -187,3 +187,16 @@ Added in phase 1 (L7) to the 75 harm-cost and intervention entries, read from ea
 | I38 | not stated |
 
 Suggested follow-up: "per place" (H31), "per referral" (I26), "cost per outcome achieved" (I03, I06-type measures) and "cost per year of good health" (I35) recur in the measures and could be added to the basis list if wanted. H18 ("to the economy") and H22 ("external cost") use perspective wordings outside the three agreed values.
+
+## Decision points with no linked intervention
+
+`decision-points.json` links only interventions whose ledger entries plainly act at the decision. Four of the six points link none:
+
+| Point | Why empty |
+|---|---|
+| d01 School exclusion | No ledger entry acts at the exclusion decision itself. H12 (permanent exclusion) is a harm cost, and the school-based interventions (I10, I11, I12, I38) are universal programmes, not actions at the point of exclusion. |
+| d02 Prevent referral | No ledger entry concerns Prevent or Channel. |
+| d05 Jobcentre response to a missed appointment | No ledger entry acts at a work coach's response. I31 (IPS employment support) is a health-led service, not a Jobcentre decision. |
+| d06 Probation recall decision | No ledger entry acts at the recall decision. I22 (brain injury linkworkers) concerns rehabilitation rather than prison, not recall. |
+
+d03 Police custody booking-in links I26 (Liaison and Diversion), which sits at the adulthood stage in the ledger while the marker spans adolescence and young adulthood; the panel says so. d04 Out of court decision links I17 (Formal pre-court diversion).

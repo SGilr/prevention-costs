@@ -6,7 +6,7 @@ import { ledgerSchema } from '../src/lib/schema';
 import { calcParams } from '../src/lib/params';
 import { rebaseSchema } from '../src/lib/rebase-schema';
 import { citationCff } from '../src/lib/citation';
-import { agenciesSchema } from '../src/lib/system-schema';
+import { agenciesSchema, decisionPointsSchema } from '../src/lib/system-schema';
 
 const fail = (msg: string) => {
   console.error(`\n✗ ${msg}\n`);
@@ -93,6 +93,24 @@ if (existsSync('src/data/rebase.json')) {
   for (const r of ag.data!.rows) if (!stageIds.has(r.stage)) fail(`agencies.json refers to unknown stage ${r.stage}`);
   const drafts = ag.data!.rows.filter((r) => r.status !== 'verified').length;
   console.log(`✓ agencies.json: ${ag.data!.rows.length} stage rows, ${drafts} marked draft`);
+
+  const dp = decisionPointsSchema.safeParse(JSON.parse(readFileSync('src/data/decision-points.json', 'utf8')));
+  if (!dp.success) {
+    for (const i of dp.error.issues) console.error(`  decision-points.json ${i.path.join('.')}: ${i.message}`);
+    fail('decision-points.json failed validation');
+  }
+  const gaps = existsSync('src/data/gaps.md') ? readFileSync('src/data/gaps.md', 'utf8') : '';
+  for (const p of dp.data!.points) {
+    for (const s of p.stage) if (!stageIds.has(s)) fail(`decision-points.json: ${p.id} has unknown stage ${s}`);
+    for (const i of p.linked_interventions) {
+      const r = d.rows.find((x) => x.id === i);
+      if (!r || r.kind !== 'Intervention') fail(`decision-points.json: ${p.id} links ${i}, which is not an intervention`);
+    }
+    // An empty list is a recorded gap, never a silent one.
+    if (p.linked_interventions.length === 0 && !gaps.includes(p.id)) fail(`decision-points.json: ${p.id} links no intervention but is not listed in src/data/gaps.md`);
+  }
+  const linked = dp.data!.points.filter((p) => p.linked_interventions.length).length;
+  console.log(`✓ decision-points.json: ${dp.data!.points.length} points, ${linked} with linked interventions`);
 }
 
 if (!existsSync('CITATION.cff') || readFileSync('CITATION.cff', 'utf8') !== citationCff())

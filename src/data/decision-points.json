@@ -1,0 +1,63 @@
+{
+ "about": "Decision points (phase 2, L2): moments where a practitioner's reading of the person sets the route. Each is placed within or between lifecourse stages and names the agency that makes the reading. A decision point is a trigger for support and adjustment, not a diagnosis or a prediction. linked_interventions lists only ledger entries that plainly act at that decision; an empty list is recorded in src/data/gaps.md. Every point is a draft for verification.",
+ "started": "2026-11-28",
+ "points": [
+  {
+   "id": "d01",
+   "name": "School exclusion",
+   "stage": ["mid", "adol"],
+   "agency": "Schools",
+   "description": "The headteacher's reading of a child's behaviour decides whether the child stays in mainstream school, is suspended or is permanently excluded, and what support follows.",
+   "linked_interventions": [],
+   "status": "draft, to verify"
+  },
+  {
+   "id": "d02",
+   "name": "Prevent referral",
+   "stage": ["adol"],
+   "agency": "Prevent (referring practitioner and Channel panel)",
+   "description": "A practitioner's reading of a young person's words or behaviour decides whether a Prevent referral is made and whether support is offered through Channel.",
+   "linked_interventions": [],
+   "status": "draft, to verify"
+  },
+  {
+   "id": "d03",
+   "name": "Police custody booking-in",
+   "stage": ["adol", "young"],
+   "agency": "Police (custody officer)",
+   "description": "The custody officer's reading of the person at booking-in, including any health or vulnerability screen, sets what support and adjustments follow while the person is in custody.",
+   "linked_interventions": ["I26"],
+   "link_notes": [
+    "I26 Liaison and Diversion sits at the adulthood stage in the ledger; this marker spans adolescence and young adulthood, so the link crosses stages."
+   ],
+   "status": "draft, to verify"
+  },
+  {
+   "id": "d04",
+   "name": "Out of court decision",
+   "stage": ["adol", "young"],
+   "agency": "Police and youth justice services",
+   "description": "The decision maker's reading of the offence and of the person decides between an out of court resolution with support and a charge to court.",
+   "linked_interventions": ["I17"],
+   "status": "draft, to verify"
+  },
+  {
+   "id": "d05",
+   "name": "Jobcentre response to a missed appointment",
+   "stage": ["young"],
+   "agency": "Jobcentre Plus (work coach)",
+   "description": "The work coach's reading of why an appointment was missed decides whether the response is a conversation and an adjustment to the claimant commitment or a referral for a sanction.",
+   "linked_interventions": [],
+   "status": "draft, to verify"
+  },
+  {
+   "id": "d06",
+   "name": "Probation recall decision",
+   "stage": ["young", "adult"],
+   "agency": "Probation",
+   "description": "The probation practitioner's reading of a breach or a change in circumstances decides whether the person is recalled to custody or supported to stay in the community.",
+   "linked_interventions": [],
+   "status": "draft, to verify"
+  }
+ ]
+}
