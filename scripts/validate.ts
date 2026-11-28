@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { ledgerSchema } from '../src/lib/schema';
 import { calcParams } from '../src/lib/params';
 import { rebaseSchema } from '../src/lib/rebase-schema';
-import { citationCff } from '../src/lib/citation';
+import { citationCff, zenodoJson } from '../src/lib/citation';
 import { agenciesSchema, decisionPointsSchema } from '../src/lib/system-schema';
 import { SITE, PAPER } from '../src/site-config';
 
@@ -134,4 +134,25 @@ if (existsSync('src/data/rebase.json')) {
 
 if (!existsSync('CITATION.cff') || readFileSync('CITATION.cff', 'utf8') !== citationCff())
   fail('CITATION.cff in the repository root is missing or out of date: run npm run citation');
-console.log('✓ CITATION.cff matches src/lib/citation.ts');
+if (!existsSync('.zenodo.json') || readFileSync('.zenodo.json', 'utf8') !== zenodoJson())
+  fail('.zenodo.json in the repository root is missing or out of date: run npm run citation');
+console.log('✓ CITATION.cff and .zenodo.json match src/lib/citation.ts');
+
+// Version, title and creator must agree across package.json, site-config.ts, CITATION.cff and
+// .zenodo.json, read back from the files on disk rather than from the generator.
+{
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+  const cff = readFileSync('CITATION.cff', 'utf8');
+  const zen = JSON.parse(readFileSync('.zenodo.json', 'utf8'));
+  const cffField = (k: string) => (cff.match(new RegExp(`^\\s*(?:- )?${k}: "?([^"\\n]+)"?$`, 'm')) ?? [])[1];
+  const where = { 'package.json': pkg.version, 'site-config.ts': SITE.version, 'CITATION.cff': cffField('version'), '.zenodo.json': zen.version };
+  for (const [f, v] of Object.entries(where)) if (v !== SITE.version) fail(`version in ${f} is ${v}, expected ${SITE.version}`);
+  if (cffField('title') !== SITE.title || zen.title !== SITE.title) fail('title differs between site-config.ts, CITATION.cff and .zenodo.json');
+  const creator = `${cffField('family-names')}, ${cffField('given-names')}`;
+  if (zen.creators?.[0]?.name !== creator) fail(`creator differs: CITATION.cff "${creator}", .zenodo.json "${zen.creators?.[0]?.name}"`);
+  if (!cff.includes(`orcid.org/${SITE.authorOrcid}`) || zen.creators?.[0]?.orcid !== SITE.authorOrcid) fail('ORCID differs between site-config.ts, CITATION.cff and .zenodo.json');
+  if (zen.creators?.[0]?.name !== `${SITE.authorFamily}, ${SITE.authorGiven}`) fail('creator in .zenodo.json does not match site-config.ts');
+  if (zen.upload_type !== 'dataset' || cffField('type') !== 'dataset') fail('type must be dataset in both CITATION.cff and .zenodo.json');
+  if (!/^cc-by-4\.0$/i.test(zen.license) || cffField('license') !== 'CC-BY-4.0') fail('licence must be CC BY 4.0 in both CITATION.cff and .zenodo.json');
+  console.log(`✓ version ${SITE.version}, title and creator agree across package.json, site-config.ts, CITATION.cff and .zenodo.json`);
+}

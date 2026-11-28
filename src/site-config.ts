@@ -6,6 +6,11 @@ export const SITE = {
   publisherShort: 'Prevention Informatics, Oxon Advisory',
   author: 'Stan Gilmour KPM FRSA',
   authorCitation: 'Gilmour, S.',
+  // Creator record for CITATION.cff and .zenodo.json, which must name the same person.
+  authorFamily: 'Gilmour',
+  authorGiven: 'Stan',
+  authorOrcid: '0000-0002-6755-6842',
+  authorAffiliation: 'University of Exeter',
   contact: 'admin@oxonadvisory.com',
   sourcesChecked: '27 September 2026',
   sourcesCheckedISO: '2026-09-27',

@@ -10,6 +10,8 @@ license: CC-BY-4.0
 authors:
   - family-names: Gilmour
     given-names: Stan
+    orcid: "https://orcid.org/0000-0002-6755-6842"
+    affiliation: "University of Exeter"
 contact:
   - name: "Prevention Informatics, a division of Oxon Advisory"
     email: admin@oxonadvisory.com

@@ -1,0 +1,24 @@
+{
+  "upload_type": "dataset",
+  "title": "Prevention Returns Ledger",
+  "version": "1.3.0",
+  "creators": [
+    {
+      "name": "Gilmour, Stan",
+      "orcid": "0000-0002-6755-6842",
+      "affiliation": "University of Exeter"
+    }
+  ],
+  "description": "What late intervention costs UK public systems, which preventive interventions have economic evidence, where each sits across the lifecourse and neurodevelopmental windows, and what each returns in cash, QALYs and DALYs. Every entry carries a source, a link, a price year, a study design and an evidence grade (A to D). Published by Prevention Informatics, a division of Oxon Advisory. Compiled by Stan Gilmour KPM FRSA. Companion evidence base for the Oxon Advisory Press working paper Neurosubpolitics and the Whole System: Young People, Justice and Security in the United Kingdom (working title). Data and text CC BY 4.0; code MIT. Site: https://returns.howpreventionworks.com",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "prevention",
+    "early intervention",
+    "cost-benefit",
+    "public spending",
+    "lifecourse",
+    "criminal justice",
+    "PDEL"
+  ],
+  "access_right": "open"
+}
