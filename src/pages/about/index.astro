@@ -28,9 +28,9 @@ import Companion from '../../components/Companion.astro';
   </section>
   <section aria-labelledby="h-cite">
     <div class="prose">
-      <h2 id="h-cite">Citing the ledger</h2>
+      <h2 id="h-cite">How to cite</h2>
       <Cite />
-      <p>Cite the original source for any individual figure. Each entry page gives a reference for its source.</p>
+      <p>Name the version, because figures and fields change between releases; the <a href={`${SITE.repo}/blob/main/CHANGELOG.md`}>changelog</a> records each one.{SITE.datasetDoi ? ' The DOI resolves to the archived dataset record for this version.' : ' A dataset DOI will be added here when the ledger is archived.'} Cite the original source for any individual figure. Each entry page gives a reference for its source.</p>
     </div>
   </section>
   <section aria-labelledby="h-lic">
