@@ -1,0 +1,22 @@
+---
+// Companion working paper notice. Reads PAPER from site-config so the text changes by itself when
+// the DOI is set. Two states: forthcoming (no concept DOI) and published (DOI set). Nothing is
+// invented: year, edition and the ledger version cited appear only once they are recorded.
+import { PAPER, SITE } from '../site-config';
+const doi = PAPER.editionDoi ?? PAPER.conceptDoi;
+const year = PAPER.published ? PAPER.published.slice(0, 4) : null;
+const titleNote = PAPER.titleStatus === 'working' ? ' (working title)' : '';
+---
+<section aria-labelledby="h-paper">
+  <div class="prose">
+    <h2 id="h-paper">Companion working paper</h2>
+    {doi ? (
+      <>
+        <p class="cite">{PAPER.authorCitation} ({year ?? 'forthcoming'}) <em>{PAPER.title}</em>{titleNote}.{PAPER.edition && ` ${PAPER.edition}.`} Working paper. {PAPER.publisher}. Available at: <a href={`https://doi.org/${doi}`}>https://doi.org/{doi}</a>{PAPER.url && <> and <a href={PAPER.url}>{PAPER.url}</a></>}.</p>
+        <p>This ledger is the companion evidence base for the paper.{PAPER.citesLedgerVersion && ` The paper cites version ${PAPER.citesLedgerVersion} of this ledger.`}{PAPER.citesLedgerVersion && PAPER.citesLedgerVersion !== SITE.version && ` This site is now version ${SITE.version}; earlier versions are archived with the dataset record.`}</p>
+      </>
+    ) : (
+      <p>This ledger is the companion evidence base for a forthcoming working paper from {PAPER.publisher}, <em>{PAPER.title}</em>{titleNote}, by {PAPER.author}. A link will appear here when it is published.</p>
+    )}
+  </div>
+</section>

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { ROWS, countKind } from '../lib/ledger';
 import { datasetLd } from '../lib/jsonld';
 import { SITE } from '../site-config';
+import Companion from '../components/Companion.astro';
 const gradeA = ROWS.filter((r) => r.grade === 'A').length;
 ---
 <Base title={SITE.title} description="What late intervention costs UK public systems, which preventive interventions have economic evidence, and what they return in cash, QALYs and DALYs. Every figure is sourced and graded." jsonld={datasetLd()}>
@@ -30,4 +31,5 @@ const gradeA = ROWS.filter((r) => r.grade === 'A').length;
       <p>Figures come from different years, prices, perspectives and jurisdictions. Compare within an entry rather than adding across entries. Harm costs overlap and must never be summed, and the calculator applies published ratios as illustrative arithmetic, not new estimates. The <a href="/method/">method page</a> sets out the grades and handling rules.</p>
     </div>
   </section>
+  <Companion />
 </Base>

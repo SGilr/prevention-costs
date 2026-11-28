@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Cite from '../../components/Cite.astro';
 import { SITE, REVIEW } from '../../site-config';
+import Companion from '../../components/Companion.astro';
 ---
 <Base title="About" description="Who publishes the Prevention Returns Ledger, how it is maintained, how to cite it, and how the site handles analytics and privacy.">
   <div class="pagehead">
@@ -16,6 +17,7 @@ import { SITE, REVIEW } from '../../site-config';
       <p>Contact: <span class="num">{SITE.contact}</span></p>
     </div>
   </section>
+  <Companion />
   <section aria-labelledby="h-maint">
     <div class="prose">
       <h2 id="h-maint">How the ledger is maintained</h2>
