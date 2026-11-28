@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Legend from '../../components/Legend.astro';
-import { ROWS, STAGES, WINDOWS, RES, RESORDER, entryHref } from '../../lib/ledger';
+import { ROWS, STAGES, WINDOWS, RES, RESORDER, RESGROUP, entryHref } from '../../lib/ledger';
+import { GRADES } from '../../lib/schema';
 
 const cellRow = WINDOWS.length + 3;
 const cells = STAGES.map((s) => ({
@@ -11,6 +12,20 @@ const cells = STAGES.map((s) => ({
   ),
   harms: ROWS.filter((r) => r.kind === 'Harm cost' && r.stage === s[0]),
 }));
+
+// Filters (L8). Options come from the data, never typed here. Payers are recorded as text such
+// as "LA and NHS" or "Police, YJS"; each part becomes an option exactly as written.
+const payerTokens = (p?: string) => (p ?? '').split(/,\s*|\s+and\s+/).map((t) => t.trim()).filter(Boolean);
+const payers = [...new Set(ROWS.filter((r) => r.kind === 'Intervention').flatMap((r) => payerTokens(r.payer)))].sort((a, b) => a.localeCompare(b, 'en-GB'));
+const filters = [
+  { id: 'stage', label: 'Life stage', all: 'All stages', opts: STAGES.map((s) => [s[0], `${s[1]} (${s[2]})`]) },
+  { id: 'window', label: 'Neurodevelopmental window', all: 'All windows', opts: WINDOWS.map((w) => [w[0], w[1]]) },
+  { id: 'payer', label: 'Payer', all: 'Any payer', opts: payers.map((p) => [p, p]) },
+  { id: 'result', label: 'Evidence category', all: 'Any result', opts: RESGROUP },
+  { id: 'grade', label: 'Evidence grade', all: 'Any grade', opts: GRADES.map((g) => [g, `Grade ${g}`]) },
+];
+const searchText = (r: (typeof ROWS)[number]) => [r.id, r.item, r.short, r.value, r.measure, r.source, r.payer, r.beneficiary, r.windowLabel, r.domain].join(' ').toLowerCase();
+const itemCount = ROWS.filter((r) => r.kind === 'Intervention' || r.kind === 'Harm cost').length;
 ---
 <Base title="Lifecourse map" description="Seven life stages and the neurodevelopmental windows they touch, with interventions grouped by what the evidence shows and harm costs beneath.">
   <div class="pagehead">
@@ -19,11 +34,27 @@ const cells = STAGES.map((s) => ({
     <p class="lede">Stages run across; shaded bands show the neurodevelopmental windows each stage touches. Coloured chips are interventions, grouped by what the evidence shows. Harm costs sit beneath. Select any item to open its ledger entry.</p>
   </div>
   <section aria-label="Map">
+    <form class="filters" id="mapfilters" role="search" aria-label="Filter the map" method="get" action="/map/">
+      <label for="m-q">Search<input id="m-q" name="q" type="search" placeholder="e.g. parenting, custody, QALY" autocomplete="off"></label>
+      {filters.map((f) => (
+        <label for={`m-${f.id}`}>{f.label}
+          <select id={`m-${f.id}`} name={f.id}>
+            <option value="">{f.all}</option>
+            {f.opts.map(([v, l]) => <option value={v}>{l}</option>)}
+          </select>
+        </label>
+      ))}
+      <noscript><button type="submit" class="btn alt">Apply</button></noscript>
+    </form>
+    <div class="filterbar">
+      <span id="m-shown" class="num" role="status" aria-live="polite">Showing all {itemCount} items.</span>
+      <span class="acts"><button class="link" id="m-copylink" type="button" hidden>Copy link to this view</button><a class="link" id="m-reset" href="/map/">Clear filters</a></span>
+    </div>
     <Legend harms />
     <div class="mapscroll" tabindex="0" role="region" aria-label="Lifecourse map, scrolls sideways on small screens">
       <div class="map">
         {STAGES.map((s, i) => (
-          <div class={`stagehead col-${i + 1}${s[0] === 'life' ? ' lifecol' : ''}`}>
+          <div class={`stagehead col-${i + 1}${s[0] === 'life' ? ' lifecol' : ''}`} data-stage={s[0]}>
             <h2>{s[1]}</h2><span>{s[2]}</span>
           </div>
         ))}
@@ -34,21 +65,28 @@ const cells = STAGES.map((s) => ({
           </div>
         ))}
         {cells.map(({ stage, ints, harms }, si) => (
-          <div class={`cell row-${cellRow} col-${si + 1}${stage[0] === 'life' ? ' lifecol' : ''}`} aria-label={stage[1]} role="group">
+          <div class={`cell row-${cellRow} col-${si + 1}${stage[0] === 'life' ? ' lifecol' : ''}`} aria-label={stage[1]} role="group" data-stage={stage[0]}>
             {ints.length > 0 && <span class="celllabel">What works, and what did not</span>}
             {ints.map((r) => (
-              <a class={`chip ${RES[r.result!]}`} href={entryHref(r.id)} title={`${r.result}: ${r.value}`}>
+              <a class={`chip ${RES[r.result!]}`} href={entryHref(r.id)} title={`${r.result}: ${r.value}`}
+                data-stage={r.stage} data-window={r.window ?? ''} data-payer={payerTokens(r.payer).join('|')} data-result={RES[r.result!]} data-grade={r.grade} data-search={searchText(r)}>
                 {r.short || r.item}<span class="visually-hidden">, {r.result}</span>
               </a>
             ))}
             {harms.length > 0 && <span class="celllabel gap">Harm costs</span>}
             {harms.map((r) => (
-              <a class="harmitem" href={entryHref(r.id)}>{r.short || r.item}{r.headline && <> <b>{r.headline}</b></>}</a>
+              <a class="harmitem" href={entryHref(r.id)}
+                data-stage={r.stage} data-window={r.window ?? ''} data-payer="" data-result="" data-grade={r.grade} data-search={searchText(r)}>{r.short || r.item}{r.headline && <> <b>{r.headline}</b></>}</a>
             ))}
+            <span class="nomatch-note">No matching items at this stage</span>
           </div>
         ))}
       </div>
     </div>
+    <p class="mapnote">Filters narrow the chips and harm costs shown; the stages and windows stay in place. Evidence category is the result group in the key above. A payer or result filter shows interventions only, because harm costs record neither. The address bar holds the filtered view, so it can be shared.</p>
     <p class="mapnote">Windows are organising labels drawn from developmental science, not claims about causation. Acquired brain injury can occur at any age; the band starts at early years because that is where the earliest costed evidence here begins.</p>
   </section>
+  <script>
+    import '../../scripts/map-filters';
+  </script>
 </Base>

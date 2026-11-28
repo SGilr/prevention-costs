@@ -118,6 +118,13 @@ section{padding-top:44px;display:grid;gap:16px}
 .harmitem:hover{color:var(--ink);text-decoration:underline}
 .harmitem b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .mapnote{font-size:.85rem;color:var(--muted);max-width:80ch}
+/* map filters (L8): hidden items leave the flow; a stage with nothing left shows a note */
+.map [data-search][hidden],.map .celllabel[hidden]{display:none}
+.nomatch-note{display:none;font-size:.78rem;color:var(--muted);font-style:italic}
+.cell.nomatch .nomatch-note{display:block}
+.stagehead.off h2{color:var(--muted)}
+.stagehead.off::after{content:" (no matches)";font-size:.72rem;color:var(--muted)}
+a.link{color:var(--navy);font-size:inherit}
 /* grid placement classes (no inline styles, so the CSP needs no unsafe-inline) */
 .col-1{grid-column:1}.col-2{grid-column:2}.col-3{grid-column:3}.col-4{grid-column:4}.col-5{grid-column:5}.col-6{grid-column:6}.col-7{grid-column:7}
 .cs-0{grid-column-start:1}.cs-1{grid-column-start:2}.cs-2{grid-column-start:3}.cs-3{grid-column-start:4}.cs-4{grid-column-start:5}.cs-5{grid-column-start:6}.cs-6{grid-column-start:7}
