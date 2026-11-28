@@ -5,7 +5,10 @@
   {
    "id": "d01",
    "name": "School exclusion",
-   "stage": ["mid", "adol"],
+   "stage": [
+    "mid",
+    "adol"
+   ],
    "agency": "Schools",
    "description": "The headteacher's reading of a child's behaviour decides whether the child stays in mainstream school, is suspended or is permanently excluded, and what support follows.",
    "linked_interventions": [],
@@ -14,7 +17,9 @@
   {
    "id": "d02",
    "name": "Prevent referral",
-   "stage": ["adol"],
+   "stage": [
+    "adol"
+   ],
    "agency": "Prevent (referring practitioner and Channel panel)",
    "description": "A practitioner's reading of a young person's words or behaviour decides whether a Prevent referral is made and whether support is offered through Channel.",
    "linked_interventions": [],
@@ -23,28 +28,52 @@
   {
    "id": "d03",
    "name": "Police custody booking-in",
-   "stage": ["adol", "young"],
+   "stage": [
+    "adol",
+    "young"
+   ],
    "agency": "Police (custody officer)",
    "description": "The custody officer's reading of the person at booking-in, including any health or vulnerability screen, sets what support and adjustments follow while the person is in custody.",
-   "linked_interventions": ["I26"],
+   "linked_interventions": [
+    "I26"
+   ],
    "link_notes": [
     "I26 Liaison and Diversion sits at the adulthood stage in the ledger; this marker spans adolescence and young adulthood, so the link crosses stages."
+   ],
+   "links": [
+    {
+     "label": "Police outcomes and out of court resolutions, England and Wales",
+     "url": "https://oocd.howpreventionworks.com/"
+    }
    ],
    "status": "draft, to verify"
   },
   {
    "id": "d04",
    "name": "Out of court decision",
-   "stage": ["adol", "young"],
+   "stage": [
+    "adol",
+    "young"
+   ],
    "agency": "Police and youth justice services",
    "description": "The decision maker's reading of the offence and of the person decides between an out of court resolution with support and a charge to court.",
-   "linked_interventions": ["I17"],
+   "linked_interventions": [
+    "I17"
+   ],
+   "links": [
+    {
+     "label": "Police outcomes and out of court resolutions, England and Wales",
+     "url": "https://oocd.howpreventionworks.com/"
+    }
+   ],
    "status": "draft, to verify"
   },
   {
    "id": "d05",
    "name": "Jobcentre response to a missed appointment",
-   "stage": ["young"],
+   "stage": [
+    "young"
+   ],
    "agency": "Jobcentre Plus (work coach)",
    "description": "The work coach's reading of why an appointment was missed decides whether the response is a conversation and an adjustment to the claimant commitment or a referral for a sanction.",
    "linked_interventions": [],
@@ -53,10 +82,19 @@
   {
    "id": "d06",
    "name": "Probation recall decision",
-   "stage": ["young", "adult"],
+   "stage": [
+    "young",
+    "adult"
+   ],
    "agency": "Probation",
    "description": "The probation practitioner's reading of a breach or a change in circumstances decides whether the person is recalled to custody or supported to stay in the community.",
    "linked_interventions": [],
+   "links": [
+    {
+     "label": "Prison capacity and diversion",
+     "url": "https://oocd.howpreventionworks.com/capacity"
+    }
+   ],
    "status": "draft, to verify"
   }
  ]

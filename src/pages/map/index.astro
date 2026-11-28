@@ -95,6 +95,12 @@ const itemCount = ROWS.filter((r) => r.kind === 'Intervention' || r.kind === 'Ha
                     <p class="muted">No intervention in the ledger plainly acts at this point. Recorded in the gaps file.</p>
                   )}
                   {p.link_notes?.map((n) => <p class="muted">{n}</p>)}
+                  {p.links && p.links.length > 0 && (
+                    <>
+                      <p class="dplabel">Related dashboard</p>
+                      <ul class="dpext">{p.links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a></li>)}</ul>
+                    </>
+                  )}
                   {p.status !== 'verified' && <span class="draft">Draft, to verify</span>}
                 </div>
               </details>
