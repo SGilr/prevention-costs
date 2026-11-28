@@ -54,6 +54,8 @@ export const PAPER = {
   url: null as string | null,
   // The ledger version the paper cites. Null until the paper is final; the sentence is then shown.
   citesLedgerVersion: null as string | null,
+  // The paper's own licence, set by the press and separate from the ledger's CC BY 4.0. Null until confirmed.
+  licence: null as { name: string; url: string } | null,
 };
 
 // Brain injury entries reviewed by Huw Williams. The credit is hidden while `confirmed` is false.
@@ -72,5 +74,6 @@ export const NAV = [
   { href: '/values/', label: 'Values' },
   { href: '/calculator/', label: 'Calculator' },
   { href: '/method/', label: 'Method' },
+  { href: '/paper/', label: 'Paper' },
   { href: '/downloads/', label: 'Downloads' },
 ];

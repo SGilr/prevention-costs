@@ -3,13 +3,16 @@
 // the DOI is set. Two states: forthcoming (no concept DOI) and published (DOI set). Nothing is
 // invented: year, edition and the ledger version cited appear only once they are recorded.
 import { PAPER, SITE } from '../site-config';
+interface Props { heading?: string }
+const { heading = 'Companion working paper' } = Astro.props;
 const doi = PAPER.editionDoi ?? PAPER.conceptDoi;
 const year = PAPER.published ? PAPER.published.slice(0, 4) : null;
 const titleNote = PAPER.titleStatus === 'working' ? ' (working title)' : '';
+const onPaperPage = Astro.url.pathname.replace(/\/$/, '') === '/paper';
 ---
 <section aria-labelledby="h-paper">
   <div class="prose">
-    <h2 id="h-paper">Companion working paper</h2>
+    <h2 id="h-paper">{heading}</h2>
     {doi ? (
       <>
         <p class="cite">{PAPER.authorCitation} ({year ?? 'forthcoming'}) <em>{PAPER.title}</em>{titleNote}.{PAPER.edition && ` ${PAPER.edition}.`} Working paper. {PAPER.publisher}. Available at: <a href={`https://doi.org/${doi}`}>https://doi.org/{doi}</a>{PAPER.url && <> and <a href={PAPER.url}>{PAPER.url}</a></>}.</p>
@@ -18,5 +21,6 @@ const titleNote = PAPER.titleStatus === 'working' ? ' (working title)' : '';
     ) : (
       <p>This ledger is the companion evidence base for a forthcoming working paper from {PAPER.publisher}, <em>{PAPER.title}</em>{titleNote}, by {PAPER.author}. A link will appear here when it is published.</p>
     )}
+    {!onPaperPage && <p><a href="/paper/">About the paper and how the two fit together</a></p>}
   </div>
 </section>

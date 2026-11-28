@@ -1,0 +1,51 @@
+---
+// The companion working paper: one page, reached from the top navigation, that reads everything
+// from the PAPER block in site-config.ts. Unknown values render as plain placeholders.
+import Base from '../../layouts/Base.astro';
+import Companion from '../../components/Companion.astro';
+import Cite from '../../components/Cite.astro';
+import { PAPER, SITE } from '../../site-config';
+const doi = PAPER.editionDoi ?? PAPER.conceptDoi;
+const published = PAPER.published ? new Date(PAPER.published).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
+const notYet = 'Not yet available';
+---
+<Base title="Companion working paper" description={`The Oxon Advisory Press working paper that this ledger accompanies: ${PAPER.title}, by ${PAPER.author}.`}>
+  <div class="pagehead">
+    <p class="eyebrow">Prevention Returns Ledger</p>
+    <h1>Companion Working Paper</h1>
+    <p class="lede">This ledger is the evidence base behind a working paper from {PAPER.publisher}. The paper sets out the argument; the ledger holds the figures, each with its source, price year, design and evidence grade, so that any figure the paper uses can be checked here.</p>
+  </div>
+  <Companion heading="Status" />
+  <section aria-labelledby="h-details">
+    <div class="prose">
+      <h2 id="h-details">Details</h2>
+      <dl class="fields">
+        <dt>Title</dt><dd><em>{PAPER.title}</em>{PAPER.titleStatus === 'working' && <span class="muted"> (working title, may change before publication)</span>}</dd>
+        <dt>Author</dt><dd>{PAPER.author} (<a href={`https://orcid.org/${PAPER.orcid}`}>ORCID {PAPER.orcid}</a>)</dd>
+        <dt>Publisher</dt><dd>{PAPER.publisher}</dd>
+        <dt>Status</dt><dd>{doi ? 'Published' : 'Forthcoming'}</dd>
+        <dt>Published</dt><dd>{published ?? notYet}</dd>
+        <dt>Edition</dt><dd>{PAPER.edition ?? notYet}</dd>
+        <dt>DOI</dt><dd>{doi ? <a href={`https://doi.org/${doi}`}>https://doi.org/{doi}</a> : `${notYet}. The paper will be deposited on Zenodo, and its DOI will appear here.`}</dd>
+        {PAPER.conceptDoi && PAPER.editionDoi && <><dt>All versions</dt><dd><a href={`https://doi.org/${PAPER.conceptDoi}`}>https://doi.org/{PAPER.conceptDoi}</a></dd></>}
+        <dt>Web page</dt><dd>{PAPER.url ? <a href={PAPER.url}>{PAPER.url}</a> : notYet}</dd>
+        <dt>Licence</dt><dd>{PAPER.licence ? <a href={PAPER.licence.url}>{PAPER.licence.name}</a> : 'To be confirmed by the press. It is set separately from the ledger’s licence.'}</dd>
+        <dt>Cites this ledger</dt><dd>{PAPER.citesLedgerVersion ? `Version ${PAPER.citesLedgerVersion}` : `${notYet}. The paper will cite a fixed version of this ledger.`}</dd>
+      </dl>
+    </div>
+  </section>
+  <section aria-labelledby="h-fit">
+    <div class="prose">
+      <h2 id="h-fit">How the paper and the ledger fit together</h2>
+      <p>The paper is the argument and the ledger is the evidence. Where the paper gives a cost, a return or an effect, the ledger holds the entry it came from, with the source, the price year, the study design and the evidence grade. The <a href="/map/">lifecourse map</a> shows where each entry sits across the stages, the neurodevelopmental windows, the agencies in contact and the decision points; the <a href="/ledger/">ledger</a> lists every entry; the <a href="/method/">method page</a> sets out the grades and the handling rules.</p>
+      <p>Figures in the ledger are never summed across entries or compared across different bases, perspectives, horizons or price years, and the paper follows the same rule. The ledger is versioned so that the paper can cite a fixed release; the version the paper cites will be named above once the paper is final.</p>
+    </div>
+  </section>
+  <section aria-labelledby="h-cite">
+    <div class="prose">
+      <h2 id="h-cite">How to cite the ledger</h2>
+      <Cite />
+      <p>Cite the original source for any individual figure. Each entry page gives a reference for its source. The ledger's data and text are licensed under <a href={SITE.dataLicence.url} rel="license">{SITE.dataLicence.name}</a>; the paper's licence is set separately by the press.</p>
+    </div>
+  </section>
+</Base>
