@@ -6,6 +6,7 @@ import { ledgerSchema } from '../src/lib/schema';
 import { calcParams } from '../src/lib/params';
 import { rebaseSchema } from '../src/lib/rebase-schema';
 import { citationCff } from '../src/lib/citation';
+import { agenciesSchema } from '../src/lib/system-schema';
 
 const fail = (msg: string) => {
   console.error(`\n✗ ${msg}\n`);
@@ -79,6 +80,19 @@ if (existsSync('src/data/rebase.json')) {
   const ids = new Set(d.rows.map((r) => r.id));
   for (const e of rb.data!.entries) if (!ids.has(e.id)) fail(`rebase.json refers to missing id ${e.id}`);
   console.log(`✓ rebase.json: ${rb.data!.entries.length} entries, status "${rb.data!.status}"`);
+}
+
+// System view (phase 2): the agency layer is a draft organising layer; every stage must be known.
+{
+  const ag = agenciesSchema.safeParse(JSON.parse(readFileSync('src/data/agencies.json', 'utf8')));
+  if (!ag.success) {
+    for (const i of ag.error.issues) console.error(`  agencies.json ${i.path.join('.')}: ${i.message}`);
+    fail('agencies.json failed validation');
+  }
+  const stageIds = new Set(d.stages.map((s) => s[0]));
+  for (const r of ag.data!.rows) if (!stageIds.has(r.stage)) fail(`agencies.json refers to unknown stage ${r.stage}`);
+  const drafts = ag.data!.rows.filter((r) => r.status !== 'verified').length;
+  console.log(`✓ agencies.json: ${ag.data!.rows.length} stage rows, ${drafts} marked draft`);
 }
 
 if (!existsSync('CITATION.cff') || readFileSync('CITATION.cff', 'utf8') !== citationCff())

@@ -3,8 +3,11 @@ import Base from '../../layouts/Base.astro';
 import Legend from '../../components/Legend.astro';
 import { ROWS, STAGES, WINDOWS, RES, RESORDER, RESGROUP, entryHref } from '../../lib/ledger';
 import { GRADES } from '../../lib/schema';
+import { agenciesFor, AGENCIES_DRAFT } from '../../lib/system';
 
 const cellRow = WINDOWS.length + 3;
+const agencyTitleRow = cellRow + 1;
+const agencyRow = cellRow + 2;
 const cells = STAGES.map((s) => ({
   stage: s,
   ints: ROWS.filter((r) => r.kind === 'Intervention' && r.stage === s[0]).sort(
@@ -81,9 +84,24 @@ const itemCount = ROWS.filter((r) => r.kind === 'Intervention' || r.kind === 'Ha
             <span class="nomatch-note">No matching items at this stage</span>
           </div>
         ))}
+        <div class={`agtitle row-${agencyTitleRow}`} id="h-agencies">Agencies in contact{AGENCIES_DRAFT && ' (draft)'}</div>
+        {STAGES.map((s, i) => {
+          const a = agenciesFor(s[0]);
+          return (
+            <div class={`agcell row-${agencyRow} col-${i + 1}${s[0] === 'life' ? ' lifecol' : ''}`} role="group" aria-label={`Agencies in contact, ${s[1]}${a && a.status !== 'verified' ? ', draft' : ''}`}>
+              {a ? (
+                <ul class="aglist">{a.agencies.map((name) => <li>{name}</li>)}</ul>
+              ) : (
+                <span class="nomatch-note">No agencies listed</span>
+              )}
+              {a && a.status !== 'verified' && <span class="draft">Draft, to verify</span>}
+            </div>
+          );
+        })}
       </div>
     </div>
     <p class="mapnote">Filters narrow the chips and harm costs shown; the stages and windows stay in place. Evidence category is the result group in the key above. A payer or result filter shows interventions only, because harm costs record neither. The address bar holds the filtered view, so it can be shared.</p>
+    <p class="mapnote">The agencies row lists the services that typically meet the person at each stage. It is a draft organising layer for verification, not a finding, and no agency is tied to any figure. See the method page.</p>
     <p class="mapnote">Windows are organising labels drawn from developmental science, not claims about causation. Acquired brain injury can occur at any age; the band starts at early years because that is where the earliest costed evidence here begins.</p>
   </section>
   <script>

@@ -1,0 +1,41 @@
+{
+ "about": "Agencies that typically meet the person at each lifecourse stage (phase 2, L1). A draft list for verification: no row is a finding, and no agency is linked to any figure in the ledger. Verify each row against a source, then change its status.",
+ "started": "2026-11-28",
+ "rows": [
+  {
+   "stage": "preg",
+   "agencies": ["midwifery", "health visiting", "GP"],
+   "status": "draft, to verify"
+  },
+  {
+   "stage": "early",
+   "agencies": ["health visiting", "early years settings", "children's social care"],
+   "status": "draft, to verify"
+  },
+  {
+   "stage": "mid",
+   "agencies": ["primary schools", "children's social care", "CAMHS"],
+   "status": "draft, to verify"
+  },
+  {
+   "stage": "adol",
+   "agencies": ["secondary schools", "CAMHS", "youth justice services", "police", "Prevent"],
+   "status": "draft, to verify"
+  },
+  {
+   "stage": "young",
+   "agencies": ["further education", "Jobcentre Plus", "police", "probation", "prisons", "Prevent"],
+   "status": "draft, to verify"
+  },
+  {
+   "stage": "adult",
+   "agencies": ["GP and NHS mental health", "Jobcentre Plus", "police", "probation", "prisons", "local authority housing"],
+   "status": "draft, to verify"
+  },
+  {
+   "stage": "life",
+   "agencies": ["local authority public health"],
+   "status": "draft, to verify"
+  }
+ ]
+}
