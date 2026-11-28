@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.3.2 (28 November 2026)
+
+- New page, /paper/, in the top navigation as "Paper": the companion working paper's details (placeholders until the DOI, date, edition, licence and cited version are known), how the paper and the ledger fit together, and the ledger citation. The notices on the home page and About link to it.
+
+
 ## v1.3.1 (28 November 2026)
 
 Links the ledger to its forthcoming companion working paper. No figure or field in the data changed.
