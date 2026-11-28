@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.3.1 (28 November 2026)
+
+Links the ledger to its forthcoming companion working paper. No figure or field in the data changed.
+
+- Companion working paper notice on the home and About pages, headed "Companion working paper". It reads from a new `PAPER` block in `src/site-config.ts` (working title, publisher, author, ORCID, DOI slots, edition, date, URL and the ledger version cited, all null until known). While no DOI is set it names the forthcoming paper and promises a link; once set it shows the Harvard citation with the DOI link.
+- "How to cite" sections on About and Downloads, and every entry page's citation, now name the ledger version. A dataset DOI slot (`SITE.datasetDoi`) is shown when set.
+- `.zenodo.json` added, generated from `src/lib/citation.ts` with `CITATION.cff` by `npm run citation`, so a GitHub release can be archived by Zenodo. `CITATION.cff` gains the author's ORCID and affiliation. The validator checks any DOI against the Zenodo pattern and checks that version, title, creator, ORCID, type and licence agree across `package.json`, `src/site-config.ts`, `CITATION.cff` and `.zenodo.json`. The Zenodo integration is not enabled and no release has been made.
+
+
 ## v1.3.0 (28 November 2026)
 
 Phase 1 and 2 of the ledger specification (changes L4, L7, L8, L1, L2 and L15). No figure changed. Sources were not rechecked in this release; the sources-checked date stays 27 September 2026.
