@@ -15,6 +15,9 @@ export const SITE = {
   parent: 'https://howpreventionworks.com',
   dataLicence: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
   codeLicence: { name: 'MIT', url: 'https://opensource.org/license/mit' },
+  // Dataset DOI for this ledger, minted by Zenodo from a GitHub release. Null until it exists;
+  // the citation then shows it. Must look like 10.5281/zenodo.<digits>.
+  datasetDoi: null as string | null,
   // Cloudflare Web Analytics beacon token (not a secret: it appears in every page's source).
   // Cookieless. Set up manually for returns.howpreventionworks.com on 25 September 2026.
   // Empty string turns the beacon off.
@@ -23,6 +26,29 @@ export const SITE = {
   // page then carries noindex, a site-wide X-Robots-Tag header is written, and robots.txt
   // disallows crawling.
   indexable: true,
+};
+
+// The companion working paper (Oxon Advisory Press). Every page that mentions the paper reads
+// this block, so adding a DOI later is a one-line edit. Null means not yet known: the site
+// renders a placeholder and never invents a DOI, date or title. DOIs must look like
+// 10.5281/zenodo.<digits>; the validator checks them.
+export const PAPER = {
+  title: 'Neurosubpolitics and the Whole System: Young People, Justice and Security in the United Kingdom',
+  titleStatus: 'working' as 'working' | 'final',
+  publisher: 'Oxon Advisory Press',
+  author: 'Professor Stan Gilmour KPM FRSA',
+  authorCitation: 'Gilmour, S.',
+  orcid: '0000-0002-6755-6842',
+  // Concept DOI (all versions) and the DOI of the current edition, both from Zenodo.
+  conceptDoi: null as string | null,
+  editionDoi: null as string | null,
+  edition: null as string | null,
+  // ISO date of publication, for example '2027-01-15'. Null until the paper is published.
+  published: null as string | null,
+  // Landing page, if different from the DOI link.
+  url: null as string | null,
+  // The ledger version the paper cites. Null until the paper is final; the sentence is then shown.
+  citesLedgerVersion: null as string | null,
 };
 
 // Brain injury entries reviewed by Huw Williams. The credit is hidden while `confirmed` is false.

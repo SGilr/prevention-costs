@@ -7,6 +7,7 @@ import { calcParams } from '../src/lib/params';
 import { rebaseSchema } from '../src/lib/rebase-schema';
 import { citationCff } from '../src/lib/citation';
 import { agenciesSchema, decisionPointsSchema } from '../src/lib/system-schema';
+import { SITE, PAPER } from '../src/site-config';
 
 const fail = (msg: string) => {
   console.error(`\n✗ ${msg}\n`);
@@ -111,6 +112,24 @@ if (existsSync('src/data/rebase.json')) {
   }
   const linked = dp.data!.points.filter((p) => p.linked_interventions.length).length;
   console.log(`✓ decision-points.json: ${dp.data!.points.length} points, ${linked} with linked interventions`);
+}
+
+// Paper and dataset metadata (site-config.ts). Nothing is invented: a DOI is either null or a
+// Zenodo DOI, a date is ISO, a URL is https.
+{
+  const DOI = /^10\.5281\/zenodo\.\d+$/;
+  const check = (label: string, v: string | null, re: RegExp) => { if (v !== null && !re.test(v)) fail(`${label} "${v}" does not match ${re}`); };
+  check('SITE.datasetDoi', SITE.datasetDoi, DOI);
+  check('PAPER.conceptDoi', PAPER.conceptDoi, DOI);
+  check('PAPER.editionDoi', PAPER.editionDoi, DOI);
+  check('PAPER.orcid', PAPER.orcid, /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/);
+  check('PAPER.published', PAPER.published, /^\d{4}-\d{2}-\d{2}$/);
+  check('PAPER.url', PAPER.url, /^https:\/\//);
+  check('PAPER.citesLedgerVersion', PAPER.citesLedgerVersion, /^\d+\.\d+\.\d+$/);
+  if (PAPER.editionDoi && !PAPER.conceptDoi) fail('PAPER.editionDoi is set without PAPER.conceptDoi');
+  if (!PAPER.title.trim() || !PAPER.publisher.trim()) fail('PAPER.title and PAPER.publisher must be set');
+  const set = (['conceptDoi', 'editionDoi', 'edition', 'published', 'url', 'citesLedgerVersion'] as const).filter((k) => PAPER[k] !== null);
+  console.log(`✓ paper metadata: ${set.length ? set.join(', ') + ' set' : 'no DOI yet, placeholder shown'}${SITE.datasetDoi ? '; dataset DOI set' : '; no dataset DOI yet'}`);
 }
 
 if (!existsSync('CITATION.cff') || readFileSync('CITATION.cff', 'utf8') !== citationCff())
