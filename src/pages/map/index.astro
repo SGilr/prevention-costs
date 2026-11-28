@@ -52,7 +52,7 @@ const itemCount = ROWS.filter((r) => r.kind === 'Intervention' || r.kind === 'Ha
           </select>
         </label>
       ))}
-      <noscript><button type="submit" class="btn alt">Apply</button></noscript>
+      <button type="submit" class="btn alt applybtn">Apply filters</button>
     </form>
     <div class="filterbar">
       <span id="m-shown" class="num" role="status" aria-live="polite">Showing all {itemCount} items.</span>

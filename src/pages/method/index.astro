@@ -3,6 +3,10 @@ import Base from '../../layouts/Base.astro';
 import { LEDGER } from '../../lib/ledger';
 import { REBASE_ACTIVE, REBASE_LABEL, REBASE_SIGNED_BY, REBASE_SIGNED_ON, rebaseCount } from '../../lib/rebase';
 import { SITE, REVIEW } from '../../site-config';
+import { BASES, PERSPECTIVES } from '../../lib/schema';
+import { AGENCIES, DECISION_POINTS } from '../../lib/system';
+const linked = DECISION_POINTS.filter((p) => p.linked_interventions.length);
+const unlinked = DECISION_POINTS.filter((p) => !p.linked_interventions.length);
 import meta from '../../data/deflators.meta.json';
 const deflatorsDownloaded = new Date(meta.downloaded).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
@@ -52,6 +56,22 @@ const deflatorsDownloaded = new Date(meta.downloaded).toLocaleDateString('en-GB'
       ) : (
         <p>Each figure is shown in the price year its source reports. A second column in 2025/26 prices, calculated with the HM Treasury GDP deflator series, is in preparation and will be clearly labelled as an Oxon Advisory calculation.</p>
       )}
+    </div>
+  </section>
+  <section aria-labelledby="h-comp">
+    <div class="sechead">
+      <h2 id="h-comp">Comparability fields</h2>
+      <p>Since version 1.3.0 every harm cost and intervention carries four structured fields beside its figure: <b>basis</b> ({BASES.join(', ')}), <b>perspective</b> ({PERSPECTIVES.join(', ')}), <b>horizon</b> (as the entry states it, for example 6 months, 4 years or lifetime) and <b>price year</b> (a single year or financial year). The evidence grade, A to D, is the fifth. They exist so that figures are compared only where the basis, perspective, horizon and price year match; they add nothing to any figure.</p>
+      <p>Each field is read from the entry's own text and from nothing else. Basis comes from the measure field alone: "Return per £1" reads as ratio, "Cost per QALY" as per QALY, "Prevalence" as prevalence, an effect on crime or an outcome as effect size, and so on. Perspective is set only where the entry uses one of the three words or a plain equivalent (the state, public finances or the Exchequer read as public sector; cost to society and economic and social cost read as societal). Mixed and single-sector wordings such as "public sector and society" or "criminal justice" stay as stated and the field is null. Price year takes the {rebaseCount} price years confirmed against their sources when figures were rebased, and otherwise only a year the entry states without qualification. Everything else is null, shown as "Not stated", and listed with its reason in the <a href={`${SITE.repo}/blob/main/src/data/gaps.md`}>gaps file</a>. Valuation parameters and forecasts carry null in all four. The calculator shows the four fields and the grade beside each result.</p>
+    </div>
+  </section>
+  <section aria-labelledby="h-system">
+    <div class="sechead">
+      <h2 id="h-system">Agencies and decision points (draft)</h2>
+      <p>The map carries two organising layers drawn over the ledger, both added in version 1.3.0 and both marked draft until each row has been verified against a source. Neither holds a figure, and neither changes any entry.</p>
+      <p><b>Agencies in contact</b> lists, under each lifecourse stage, the services that typically meet the person at that stage ({AGENCIES.rows.length} stage rows). It is a starting list for verification, not a finding.</p>
+      <p><b>Decision points</b> are moments where a practitioner's reading of the person sets the route: {DECISION_POINTS.map((p) => p.name).join('; ')}. Each is placed within or between stages and names the agency that makes the reading. A decision point, like a screen, is a trigger for support and adjustment, never a diagnosis or a prediction. A marker links to a ledger entry only where that entry plainly acts at the decision: {linked.map((p) => `${p.name} (${p.linked_interventions.join(', ')})`).join('; ')}. The other {unlinked.length} link none, and the gaps file says why. Two markers link to the Police outcomes and out of court resolutions dashboard and one to its prison capacity page; nothing from that site is copied here.</p>
+      <p>The neurodevelopmental windows remain organising labels drawn from developmental science, not claims about causation, and the agency and decision layers are read the same way.</p>
     </div>
   </section>
   {REVIEW.confirmed && (

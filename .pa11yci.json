@@ -15,6 +15,7 @@
   "urls": [
     "http://127.0.0.1:4331/",
     "http://127.0.0.1:4331/map/",
+    "http://127.0.0.1:4331/map/?stage=adol&result=r-return",
     "http://127.0.0.1:4331/ledger/",
     "http://127.0.0.1:4331/ledger/?stage=adol&result=r-null",
     "http://127.0.0.1:4331/who-pays/",

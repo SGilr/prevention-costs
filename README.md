@@ -16,6 +16,8 @@ Published by Prevention Informatics, a division of Oxon Advisory. Compiled by St
 | `src/data/ledger.json` | The ledger (87 entries at v1.0.0) |
 | `src/data/deflators.csv`, `deflators.meta.json` | HM Treasury GDP deflators, June 2026 release, with source and download date |
 | `src/data/rebase.json` | Which £ figure in each entry is shown in 2025/26 prices, or why none is. Inactive until signed off |
+| `src/data/agencies.json`, `decision-points.json` | The agency layer and decision points drawn on the map (draft, to verify) |
+| `src/data/gaps.md` | Fields the ledger cannot yet fill from a source, each with its reason |
 | `src/lib/` | Schema, loader, calculator parameters, rebasing, download builders |
 | `src/pages/` | One file per route; `entry/[id].astro` makes the 87 entry pages |
 | `scripts/` | Validation, social images, link checks, rebase review |

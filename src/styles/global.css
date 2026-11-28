@@ -159,6 +159,7 @@ a.link{color:var(--navy);font-size:inherit}
 /* filters */
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:12px}
 .filters label{display:grid;gap:3px;font-size:.75rem;color:var(--muted);font-weight:600;letter-spacing:.03em}
+.filters .applybtn{align-self:end;font:inherit;font-size:.9rem;padding:6px 12px;min-height:36px;cursor:pointer}
 .filters input,.filters select{font:inherit;font-size:.9rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:6px 8px;width:100%;min-height:36px}
 .filterbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:.88rem;color:var(--muted)}
 .filterbar .acts{display:flex;gap:16px;flex-wrap:wrap}

@@ -200,3 +200,7 @@ Suggested follow-up: "per place" (H31), "per referral" (I26), "cost per outcome 
 | d06 Probation recall decision | No ledger entry acts at the recall decision. I22 (brain injury linkworkers) concerns rehabilitation rather than prison, not recall. |
 
 d03 Police custody booking-in links I26 (Liaison and Diversion), which sits at the adulthood stage in the ledger while the marker spans adolescence and young adulthood; the panel says so. d04 Out of court decision links I17 (Formal pre-court diversion).
+
+## Workbook drift
+
+`public/downloads/prevention-returns-ledger.xlsx` was not changed in version 1.3.0. It therefore lacks the four comparability fields (`basis`, `perspective`, `horizon`, `price_year`) on the Ledger sheet and shows a blank beneficiary for I09 and I37 where `ledger.json` now holds `to_source`. The JSON and CSV downloads carry everything. To close: regenerate the workbook's Ledger sheet from `ledger.csv` and add the gaps above to its Known gaps sheet.

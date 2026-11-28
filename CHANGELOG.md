@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.3.0 (28 November 2026)
+
+Phase 1 and 2 of the ledger specification (changes L4, L7, L8, L1, L2 and L15). No figure changed. Sources were not rechecked in this release; the sources-checked date stays 27 September 2026.
+
+- L4, beneficiaries: the six interventions with no beneficiary in the Who pays matrix are resolved. I05, I18, I19 and I38 are null UK trials and keep the "No benefit shown in trial" label, because there is no beneficiary to source. I09 and I37 are marked `to_source` (shown as "Beneficiary to be sourced") until their cited sources have been read for a named beneficiary; the sources could not be reached from the session that made the change. `src/data/gaps.md` records each case and the validator requires every `to_source` entry to appear there.
+- L7, comparability: every harm cost and intervention gains `basis`, `perspective`, `horizon` and `price_year`, read only from the entry's own text (and, for price year, the 21 years confirmed in `rebase.json`); null where the entry states no value, with each null listed in the gaps file. Entry pages gain a Comparability section, Ledger rows show the fields, the CSV gains four columns, the JSON header documents the fields, and the calculator reads them beside each result. The evidence grade remains the `grade` field.
+- L8, Map: search and filters by life stage, neurodevelopmental window, payer, evidence category (the five result groups) and evidence grade, with the state in the query string. Without JavaScript the full map still shows.
+- L1, agencies: `src/data/agencies.json` lists the agencies that typically meet the person at each stage, every row marked "draft, to verify", shown on the Map as a separate row labelled "Agencies in contact (draft)".
+- L2, decision points: `src/data/decision-points.json` records six decision points as markers between or within stages, each opening a panel with the agency, the reading made there and any ledger entries that plainly act at that decision (I26 at custody booking-in, I17 at the out of court decision; the other four link none, recorded in the gaps file).
+- L15: the custody and out of court markers link to the Police outcomes and out of court resolutions dashboard; the recall marker links to its prison capacity page. No figure is copied.
+- Method page: new sections on the comparability fields and on the agency and decision layers and their draft status.
+- Workbook: `prevention-returns-ledger.xlsx` is unchanged and does not carry the four new fields or the two `to_source` markers; recorded in the gaps file.
+
+
 ## v1.2.4 (27 September 2026)
 
 - New entry H37, language impairment among children in custody, approved by Stan Gilmour on 27 September 2026 (details in DATA-QUERIES.md): 47% significantly below average in an aspect of language and 28% impaired among 93 males aged 15–18 in a young offender institution in England; 7 of the 26 with an impairment had received speech and language therapy. Source: Hughes et al. (2017), JCPP. Grade B. Excluded from rebasing (prevalence). Row added to the workbook.
