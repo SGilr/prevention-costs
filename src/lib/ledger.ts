@@ -47,10 +47,18 @@ export const entryHref = (id: string) => `/entry/${slug(id)}/`;
 export const byId = (id: string) => ROWS.find((r) => r.id === id);
 export const countKind = (k: string) => ROWS.filter((r) => r.kind === k).length;
 
+/** Marker value for a beneficiary that the ledger has not yet traced to a source. Set only where
+ *  the entry's own source was read and did not name who gains (phase 1, L4). */
+export const TO_SOURCE = 'to_source';
+/** True where a beneficiary is recorded as text, not blank and not the to_source marker. */
+export const hasBeneficiary = (r: Row) => !!r.beneficiary && r.beneficiary !== TO_SOURCE;
 /** Beneficiary text. Where none is recorded, null UK trials read "No benefit shown in trial";
- *  other results read "Benefit not established" (agreed 25 September 2026, DATA-QUERIES 15). */
+ *  other results read "Benefit not established" (agreed 25 September 2026, DATA-QUERIES 15).
+ *  The to_source marker reads "Beneficiary to be sourced". */
 export const benefitLabel = (r: Row) =>
-  r.beneficiary || (r.result === 'No effect in UK trial' ? 'No benefit shown in trial' : 'Benefit not established');
+  r.beneficiary === TO_SOURCE
+    ? 'Beneficiary to be sourced'
+    : r.beneficiary || (r.result === 'No effect in UK trial' ? 'No benefit shown in trial' : 'Benefit not established');
 
 /** Harvard-style reference built from the ledger's own source and URL fields. */
 export const harvard = (r: Row) => `${r.source}. Available at: ${r.url} (Accessed: ${SITE.sourcesChecked}).`;

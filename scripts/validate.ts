@@ -60,6 +60,16 @@ for (const [label, got, want] of checks) {
   console.log(`✓ ${label} = ${got.toLocaleString('en-GB')}`);
 }
 
+// Beneficiaries marked to_source (source read or awaiting reading, no beneficiary named) must each
+// be listed in src/data/gaps.md, so the marker never sits in the data unexplained.
+const toSource = d.rows.filter((r) => r.beneficiary === 'to_source').map((r) => r.id);
+if (toSource.length) {
+  if (!existsSync('src/data/gaps.md')) fail('src/data/gaps.md is missing but entries are marked to_source');
+  const gaps = readFileSync('src/data/gaps.md', 'utf8');
+  for (const id of toSource) if (!gaps.includes(id)) fail(`${id} is marked to_source but is not listed in src/data/gaps.md`);
+  console.log(`✓ to_source beneficiaries listed in gaps.md: ${toSource.join(', ')}`);
+}
+
 if (existsSync('src/data/rebase.json')) {
   const rb = rebaseSchema.safeParse(JSON.parse(readFileSync('src/data/rebase.json', 'utf8')));
   if (!rb.success) {

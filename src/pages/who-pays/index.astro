@@ -3,10 +3,16 @@ import Base from '../../layouts/Base.astro';
 import Flow from '../../components/Flow.astro';
 import ResultPill from '../../components/ResultPill.astro';
 import Grade from '../../components/Grade.astro';
-import { ROWS, LEDGER, stageName, entryHref, byId } from '../../lib/ledger';
+import { ROWS, LEDGER, stageName, entryHref, byId, hasBeneficiary, TO_SOURCE } from '../../lib/ledger';
+import { SITE } from '../../site-config';
 const pocket = LEDGER.pocket.map((p) => ({ p, r: byId(p.id)! }));
-const both = ROWS.filter((r) => r.kind === 'Intervention' && r.payer && r.beneficiary);
-const without = ROWS.filter((r) => r.kind === 'Intervention' && !(r.payer && r.beneficiary));
+const ints = ROWS.filter((r) => r.kind === 'Intervention');
+const both = ints.filter((r) => r.payer && hasBeneficiary(r));
+// Entries whose source was read and names no beneficiary are marked to_source (see data/gaps.md).
+const toSource = ints.filter((r) => r.beneficiary === TO_SOURCE);
+const without = ints.filter((r) => !(r.payer && hasBeneficiary(r)) && r.beneficiary !== TO_SOURCE);
+const nullTrials = without.filter((r) => r.result === 'No effect in UK trial');
+const others = without.filter((r) => r.result !== 'No effect in UK trial');
 ---
 <Base title="Who pays and who benefits" description="Which budget pays for each preventive intervention in the ledger, and which systems receive the saving.">
   <div class="pagehead">
@@ -49,8 +55,14 @@ const without = ROWS.filter((r) => r.kind === 'Intervention' && !(r.payer && r.b
         </tbody>
       </table>
     </div>
-    {without.length > 0 && (
-      <p class="muted">No beneficiary is recorded for {without.map((r, i) => <>{i > 0 && ', '}<a href={entryHref(r.id)}>{r.id}</a></>)}.</p>
+    {nullTrials.length > 0 && (
+      <p class="muted">No beneficiary is recorded for {nullTrials.map((r, i) => <>{i > 0 && ', '}<a href={entryHref(r.id)}>{r.id}</a></>)}: these UK trials showed no benefit, so there is no beneficiary to source.</p>
+    )}
+    {others.length > 0 && (
+      <p class="muted">No payer or beneficiary is recorded for {others.map((r, i) => <>{i > 0 && ', '}<a href={entryHref(r.id)}>{r.id}</a></>)}.</p>
+    )}
+    {toSource.length > 0 && (
+      <p class="muted">Beneficiary to be sourced for {toSource.map((r, i) => <>{i > 0 && ', '}<a href={entryHref(r.id)}>{r.id}</a></>)}: the beneficiary has not yet been traced to the cited source. Listed in the <a href={`${SITE.repo}/blob/main/src/data/gaps.md`}>gaps file</a>.</p>
     )}
   </section>
 </Base>
