@@ -14,6 +14,11 @@ export const RESULTS = [
   'No effect in UK trial',
 ] as const;
 export const HS_VALUES = ['Want', 'Fear', 'Dignity', ''] as const;
+// Comparability fields (phase 1, L7). Populated for harm costs and interventions from each entry's
+// own text; null where the entry does not state a value (listed in src/data/gaps.md). Valuation
+// parameters and forecasts carry null throughout. `grade` is the evidence grade, A to D.
+export const BASES = ['per participant', 'per child', 'per person', 'per cohort', 'per year', 'per QALY', 'ratio', 'prevalence', 'effect size'] as const;
+export const PERSPECTIVES = ['service', 'public sector', 'societal'] as const;
 
 const text = z.string().trim().min(1);
 const url = z
@@ -51,6 +56,10 @@ export const rowSchema = z
     design: text,
     place: text,
     year: text,
+    basis: z.enum(BASES).nullable(),
+    perspective: z.enum(PERSPECTIVES).nullable(),
+    horizon: text.nullable(),
+    price_year: z.string().regex(/^\d{4}(\/\d{2})?$/, 'price_year must be a year (2019) or financial year (2019/20)').nullable(),
     source: text,
     url,
     // optional
@@ -88,6 +97,11 @@ export const ledgerSchema = z
       if (!stageIds.has(r.stage)) ctx.addIssue({ code: 'custom', path: [...at, 'stage'], message: `unknown stage ${r.stage}` });
       if (r.window && !windowIds.has(r.window)) ctx.addIssue({ code: 'custom', path: [...at, 'window'], message: `unknown window ${r.window}` });
       if (r.kind === 'Intervention' && !r.result) ctx.addIssue({ code: 'custom', path: [...at, 'result'], message: `intervention ${r.id} has no result` });
+      // A structured price year is only ever a reading of the year field, so it must appear there.
+      if (r.price_year && !r.year.includes(r.price_year))
+        ctx.addIssue({ code: 'custom', path: [...at, 'price_year'], message: `${r.id} price_year ${r.price_year} does not appear in year "${r.year}"` });
+      if (r.kind !== 'Harm cost' && r.kind !== 'Intervention' && (r.basis || r.perspective || r.horizon || r.price_year))
+        ctx.addIssue({ code: 'custom', path: at, message: `${r.id}: comparability fields are only populated for harm costs and interventions` });
     });
     d.windows.forEach((w, i) => {
       if (w[3] > w[4] || w[4] >= d.stages.length)
@@ -103,3 +117,5 @@ export const ledgerSchema = z
 export type Ledger = z.infer<typeof ledgerSchema>;
 export type Row = z.infer<typeof rowSchema>;
 export type Result = (typeof RESULTS)[number];
+export type Basis = (typeof BASES)[number];
+export type Perspective = (typeof PERSPECTIVES)[number];

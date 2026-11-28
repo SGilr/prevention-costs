@@ -71,6 +71,20 @@ const desc = `${r.item}: ${r.measure.toLowerCase()}. ${r.value}. Grade ${r.grade
         </dl>
       </section>
 
+      {(r.kind === 'Harm cost' || r.kind === 'Intervention') && (
+        <section aria-labelledby="h-comp">
+          <h2 id="h-comp">Comparability</h2>
+          <p class="muted">Compare this entry only with entries that share these. "Not stated" means the entry's own text gives no value; the gaps file lists each one.</p>
+          <dl class="fields">
+            <dt>Basis</dt><dd>{r.basis ?? 'Not stated'}</dd>
+            <dt>Perspective</dt><dd>{r.perspective ?? 'Not stated'}{!r.perspective && r.calc?.persp && <span class="muted"> (as stated: {r.calc.persp})</span>}</dd>
+            <dt>Horizon</dt><dd>{r.horizon ?? 'Not stated'}{!r.horizon && r.calc?.horizon && <span class="muted"> (as stated: {r.calc.horizon})</span>}</dd>
+            <dt>Price year</dt><dd>{r.price_year ?? 'Not stated'}{r.price_year !== r.year && !['not stated', 'n/a'].includes(r.year) && <span class="muted"> (as reported: {r.year})</span>}</dd>
+            <dt>Evidence grade</dt><dd>{r.grade} (<a href="/method/#grades">how grades are defined</a>)</dd>
+          </dl>
+        </section>
+      )}
+
       {r.kind === 'Intervention' && (
         <section aria-labelledby="h-flow">
           <h2 id="h-flow">Who pays and who benefits</h2>

@@ -18,7 +18,17 @@ export function ledgerJson() {
         'Figures are reported in each source\'s own price year.',
         'Harm costs overlap and must never be summed.',
         'Calculator outputs are illustrative arithmetic on sourced ratios, not new estimates.',
+        'Compare only entries that share a basis, perspective, horizon and price year. A null means the entry does not state one.',
       ],
+      fields: {
+        grade: 'Evidence grade, A to D, as defined at /method/#grades.',
+        year: 'Price year exactly as the source reports it (free text).',
+        price_year: 'The price year as a single year or financial year, where the source states one unambiguously; otherwise null.',
+        basis: 'Unit of the headline figure, read from the measure field: per participant, per child, per person, per cohort, per year, per QALY, ratio, prevalence or effect size; otherwise null.',
+        perspective: 'service, public sector or societal where the entry states one; otherwise null (mixed and single-sector wordings are kept as stated in calc.persp).',
+        horizon: 'Time horizon as the entry states it; otherwise null.',
+        beneficiary: 'Who receives the saving, as recorded. "to_source" marks an entry whose cited source has still to be read for a named beneficiary (see src/data/gaps.md).',
+      },
     },
     ...LEDGER,
   };
@@ -37,7 +47,7 @@ export function ledgerJson() {
   return JSON.stringify(out, null, 2) + '\n';
 }
 
-const COLS = ['id', 'kind', 'stage', 'window', 'windowLabel', 'domain', 'hs', 'item', 'measure', 'value', 'result', 'payer', 'beneficiary', 'grade', 'design', 'place', 'year', 'source', 'url', 'note', 'short', 'headline'] as const;
+const COLS = ['id', 'kind', 'stage', 'window', 'windowLabel', 'domain', 'hs', 'item', 'measure', 'value', 'result', 'payer', 'beneficiary', 'grade', 'design', 'place', 'year', 'basis', 'perspective', 'horizon', 'price_year', 'source', 'url', 'note', 'short', 'headline'] as const;
 const CALC = ['kind', 'unit_cost', 'low', 'high', 'horizon', 'persp', 'unit'] as const;
 const cell = (v: unknown) => {
   const s = v === undefined || v === null ? '' : String(v);

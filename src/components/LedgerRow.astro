@@ -9,7 +9,8 @@ const search = [r.id, r.item, r.value, r.measure, r.source, r.note, r.domain, r.
 ---
 <details class="row" id={`row-${r.id}`}
   data-kind={r.kind} data-stage={r.stage} data-domain={r.domain} data-result={r.result ? RES[r.result] : ''}
-  data-grade={r.grade} data-hs={r.hs} data-search={search}>
+  data-grade={r.grade} data-hs={r.hs} data-search={search}
+  data-basis={r.basis ?? ''} data-perspective={r.perspective ?? ''} data-price-year={r.price_year ?? ''}>
   <summary>
     <span class="rid">{r.id}</span>
     <span class="ritem"><b>{r.item}</b><span>{stageName[r.stage]} · {r.domain}{r.hs && ` · ${HS[r.hs]}`}</span></span>
@@ -23,6 +24,13 @@ const search = [r.id, r.item, r.value, r.measure, r.source, r.note, r.domain, r.
       <dt>Design</dt><dd>{r.design}</dd>
       <dt>Where</dt><dd>{r.place}</dd>
       <dt>Price year</dt><dd>{r.year}</dd>
+      {(r.kind === 'Harm cost' || r.kind === 'Intervention') && <>
+        <dt>Basis</dt><dd>{r.basis ?? 'Not stated'}</dd>
+        <dt>Perspective</dt><dd>{r.perspective ?? 'Not stated'}{!r.perspective && r.calc?.persp && ` (as stated: ${r.calc.persp})`}</dd>
+        <dt>Horizon</dt><dd>{r.horizon ?? 'Not stated'}{!r.horizon && r.calc?.horizon && ` (as stated: ${r.calc.horizon})`}</dd>
+        <dt>Price year (single year)</dt><dd>{r.price_year ?? 'Not stated'}</dd>
+        <dt>Evidence grade</dt><dd>{r.grade}</dd>
+      </>}
       {r.windowLabel && <><dt>Window</dt><dd>{r.windowLabel}</dd></>}
       {r.note && <><dt>Note</dt><dd>{r.note}</dd></>}
       <dt>Source</dt><dd><a href={r.url} rel="noopener">{r.source}</a></dd>

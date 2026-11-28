@@ -4,14 +4,15 @@ import { LEDGER, ROWS } from '../../lib/ledger';
 import { calcParams } from '../../lib/params';
 import { CALC_NOTES } from '../../lib/calc-notes';
 const P = calcParams(LEDGER);
-const CI = ROWS.filter((r) => r.calc).map((r) => ({ id: r.id, name: r.short || r.item, year: r.year, source: r.source, grade: r.grade, calc: r.calc, note: CALC_NOTES[r.id] ?? '' }));
+// Comparability fields (basis, perspective, horizon, price_year) travel with each ratio so the result can show them.
+const CI = ROWS.filter((r) => r.calc).map((r) => ({ id: r.id, name: r.short || r.item, year: r.year, basis: r.basis, perspective: r.perspective, horizon: r.horizon, price_year: r.price_year, source: r.source, grade: r.grade, calc: r.calc, note: CALC_NOTES[r.id] ?? '' }));
 const data = { P, CI };
 ---
 <Base title="Scenario calculator" description="Apply published returns from the ledger to a spend or caseload you choose, value health gains, and run the ACE reduction scenario. Illustrative arithmetic on sourced ratios.">
   <div class="pagehead">
     <p class="eyebrow">Prevention Returns Ledger</p>
     <h1>Scenario Calculator</h1>
-    <p class="lede">Applies published ratios to a spend or caseload you choose. The outputs are illustrative arithmetic on sourced parameters, not new estimates. Ratios differ in horizon, perspective and price year, which are shown with each result.</p>
+    <p class="lede">Applies published ratios to a spend or caseload you choose. The outputs are illustrative arithmetic on sourced parameters, not new estimates. Ratios differ in basis, perspective, horizon and price year, which are shown with each result; compare only results that share them.</p>
   </div>
   <section aria-label="Calculators">
     <div class="calc">
